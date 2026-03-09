@@ -9,7 +9,7 @@ import json
 try:
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "demo-key"))
-    HAS_CLIENT = True
+    HAS_CLIENT = bool(os.environ.get("ANTHROPIC_API_KEY"))
 except Exception:
     HAS_CLIENT = False
 
