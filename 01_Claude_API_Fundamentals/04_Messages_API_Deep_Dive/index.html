@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>💬 Messages API Deep Dive — Anthropic AI Engineer Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0e1a;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0d1117,#1a2744,#0a0e1a);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}
+.hero h1{font-size:2.2rem;color:#FFD700;margin-bottom:12px}
+.hero p{color:#00f5ff}
+.badges{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.badge{background:#1a2744;border:1px solid #00f5ff;color:#00f5ff;padding:5px 12px;border-radius:20px;font-size:.82rem}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+.section{background:#0d1117;border:1px solid #1e2d4a;border-radius:12px;padding:28px;margin-bottom:28px}
+.section h2{color:#FFD700;font-size:1.4rem;margin-bottom:18px;border-bottom:1px solid #1e2d4a;padding-bottom:8px}
+.concept-box{background:#111827;border-left:4px solid #00f5ff;padding:18px;border-radius:6px;margin:12px 0}
+pre{background:#0d1b2a;border:1px solid #1e2d4a;border-radius:8px;padding:18px;overflow-x:auto;position:relative}
+code{color:#00f5ff;font-family:'Courier New',monospace;font-size:.88rem}
+.copy-btn{position:absolute;top:8px;right:8px;background:#FFD700;color:#0a0e1a;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold;font-size:.78rem}
+.mistake{background:#1a0d0d;border:1px solid #ff4444;border-radius:8px;padding:16px;margin:10px 0}
+.correct{background:#0d1a0d;border-color:#00ff88}
+.mistake h4{color:#ff6666;margin-bottom:8px}
+.correct h4{color:#00ff88}
+.qcard{background:#111827;border:1px solid #1e2d4a;border-radius:8px;padding:18px;margin:10px 0}
+.qcard h4{color:#FFD700;margin-bottom:12px}
+.qbtn{background:#1e2d4a;border:1px solid #00f5ff;color:#00f5ff;padding:9px 15px;border-radius:5px;cursor:pointer;margin:4px;font-size:.88rem}
+.qbtn:hover{background:#00f5ff;color:#0a0e1a}
+.answer{display:none;background:#0d1b2a;border-left:4px solid #FFD700;padding:14px;margin-top:10px;border-radius:5px}
+.nav{display:flex;justify-content:space-between;padding:28px 20px;gap:14px;flex-wrap:wrap}
+.nav a{background:#1a2744;border:2px solid #FFD700;color:#FFD700;padding:11px 22px;border-radius:7px;text-decoration:none;font-weight:bold}
+.nav a:hover{background:#FFD700;color:#0a0e1a}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:#1a2744;color:#FFD700;padding:10px;text-align:left;border:1px solid #1e2d4a}
+td{padding:9px 11px;border:1px solid #1e2d4a}
+tr:hover{background:#0d1b2a}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>💬 Messages API Deep Dive</h1>
+  <p>Anthropic AI Engineer Roadmap — 01_Claude_API_Fundamentals</p>
+  <div class="badges"><span class="badge">Topic 04/05</span><span class="badge">🤖 mallik</span></div>
+</div>
+<div class="container">
+<div class="section"><h2>🧠 The Concept</h2><div class="concept-box"><p>Claude has no memory between calls — like texting someone with amnesia. You must send the entire conversation history every time. Messages alternate user → assistant → user.</p></div><table><tr><th>Parameter</th><th>Purpose</th></tr><tr><td>system</td><td>Claude's persona/rules for whole conversation</td></tr><tr><td>messages</td><td>Full conversation history (alternating roles)</td></tr><tr><td>max_tokens</td><td>Maximum length of response</td></tr></table></div>
+<div class="section"><h2>💻 Code Example</h2><div style="position:relative"><pre><code id="cb">import anthropic
+client = anthropic.Anthropic()
+
+history = []
+
+def chat(user_message):
+    history.append({"role": "user", "content": user_message})
+    
+    response = client.messages.create(
+        model="claude-3-5-sonnet-20241022",
+        max_tokens=512,
+        system="You are a helpful coding tutor.",  # Persistent persona
+        messages=history  # Full history every call!
+    )
+    
+    reply = response.content[0].text
+    history.append({"role": "assistant", "content": reply})
+    return reply
+
+print(chat("What is a Python list?"))
+print(chat("How do I add items?"))  # Claude remembers context!</code></pre><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cb').innerText);this.innerText='Copied!';setTimeout(()=>this.innerText='Copy',2000)">Copy</button></div></div>
+<div class="section"><h2>⚠️ Common Mistakes</h2><div class="mistake"><h4>❌ Not maintaining history</h4><pre><code>for q in questions:
+    client.messages.create(messages=[{"role":"user","content":q}])</code></pre></div><div class="mistake correct"><h4>✅ Send full history each call</h4><pre><code>history = []
+for q in questions:
+    history.append({"role":"user","content":q})
+    resp = client.messages.create(messages=history)
+    history.append({"role":"assistant","content":resp.content[0].text})</code></pre></div></div>
+<div class="section"><h2>🧪 Mini Quiz</h2><div class="qcard"><h4>Why send full history every call?</h4><button class="qbtn" onclick="revealAnswer('q1')">Reveal Answer</button><div class="answer" id="q1">Claude has no memory between API calls — each call is completely independent</div></div><div class="qcard"><h4>How must messages alternate?</h4><button class="qbtn" onclick="revealAnswer('q2')">Reveal Answer</button><div class="answer" id="q2">user → assistant → user → assistant — two same roles in a row = API error</div></div><div class="qcard"><h4>What's the system parameter for?</h4><button class="qbtn" onclick="revealAnswer('q3')">Reveal Answer</button><div class="answer" id="q3">Sets Claude's persistent persona/rules for the entire conversation — separate from messages</div></div></div>
+</div>
+<div class="nav"><a href="../03_First_API_Call/index.html">← Previous</a><a href="../05_Models_And_Pricing/index.html">Next →</a></div>
+<script>function revealAnswer(id){var e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block';}</script>
+</body></html>
