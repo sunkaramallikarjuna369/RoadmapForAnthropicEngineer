@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APIs and HTTP — Anthropic AI Engineer Roadmap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}a{color:#00f5ff;text-decoration:none}a:hover{text-decoration:underline}.hero{background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a0e1a 100%);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}.hero h1{font-size:2.5em;background:linear-gradient(90deg,#FFD700,#00f5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero .subtitle{color:#aaa;margin-top:10px}.badge{display:inline-block;padding:5px 15px;border-radius:20px;font-size:0.85em;margin:5px}.badge-difficulty{background:#FFD70033;color:#FFD700;border:1px solid #FFD700}.badge-time{background:#00f5ff22;color:#00f5ff;border:1px solid #00f5ff}.badge-prereq{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.container{max-width:900px;margin:0 auto;padding:20px}.section{background:#111827;border-radius:12px;padding:30px;margin:30px 0;border:1px solid #1e293b}.section h2{color:#FFD700;font-size:1.5em;margin-bottom:15px}pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;overflow-x:auto;margin:15px 0}code{font-family:'Fira Code',monospace;font-size:0.9em;color:#e6edf3}.code-header{display:flex;justify-content:space-between;align-items:center;background:#161b22;padding:8px 16px;border-radius:8px 8px 0 0;border:1px solid #30363d;border-bottom:none;margin-top:15px}.code-header span{color:#8b949e;font-size:0.85em}.copy-btn{background:#238636;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:0.8em}.copy-btn:hover{background:#2ea043}.reveal-box{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;margin:10px 0;overflow:hidden}.reveal-header{padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.reveal-header:hover{background:#252540}.reveal-header h3{color:#00f5ff;font-size:1em}.reveal-arrow{color:#00f5ff;transition:transform 0.3s}.reveal-arrow.open{transform:rotate(90deg)}.reveal-content{padding:0 15px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease}.reveal-content.open{max-height:2000px;padding:15px}.glossary-term{color:#FFD700;border-bottom:1px dashed #FFD700;cursor:help;position:relative;display:inline-block}.glossary-term .tooltip{visibility:hidden;background:#1e293b;color:#e0e0e0;padding:10px;border-radius:6px;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);width:250px;font-size:0.85em;border:1px solid #FFD700;z-index:10;opacity:0;transition:opacity 0.3s}.glossary-term:hover .tooltip{visibility:visible;opacity:1}.mistake-card{background:#1a1a2e;border-radius:8px;margin:15px 0;overflow:hidden;border:1px solid #30363d}.mistake-tabs{display:flex}.mistake-tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-weight:bold;transition:background 0.3s}.mistake-tab.wrong{background:#ff6b6b22;color:#ff6b6b;border-bottom:2px solid #ff6b6b}.mistake-tab.right{background:#00ff8822;color:#00ff88;border-bottom:2px solid #00ff88}.mistake-tab.active{filter:brightness(1.5)}.mistake-panel{padding:15px;display:none}.mistake-panel.active{display:block}.quiz-card{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;padding:20px;margin:15px 0}.quiz-card h3{color:#FFD700;margin-bottom:10px}.quiz-options label{display:block;padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer;border:1px solid transparent}.quiz-options label:hover{background:#252540;border-color:#30363d}.quiz-options input{margin-right:10px}.quiz-feedback{margin-top:10px;padding:10px;border-radius:6px;display:none}.quiz-feedback.correct{display:block;background:#00ff8822;color:#00ff88;border:1px solid #00ff88}.quiz-feedback.wrong{display:block;background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.check-btn{background:#FFD700;color:#000;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:10px}.check-btn:hover{background:#ffed4a}.nav{display:flex;justify-content:space-between;padding:30px 0;margin-top:20px;border-top:1px solid #1e293b}.nav a{padding:10px 25px;border-radius:8px;font-weight:bold;transition:all 0.3s}.nav .prev{background:#1e293b;color:#00f5ff;border:1px solid #00f5ff}.nav .next{background:#FFD700;color:#000}.nav a:hover{transform:translateY(-2px);text-decoration:none}.progress-bar{background:#1e293b;height:6px;border-radius:3px;margin:20px 0}.progress-fill{background:linear-gradient(90deg,#FFD700,#00f5ff);height:100%;border-radius:3px;width:4%}.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px}.diagram-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:center}.diagram-box{background:#1e293b;border:2px solid #00f5ff;border-radius:8px;padding:10px 20px;text-align:center;color:#00f5ff;font-weight:bold;font-size:0.9em}.diagram-arrow{color:#FFD700;font-size:1.3em}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px 15px;text-align:left;border-bottom:1px solid #1e293b}th{color:#FFD700;background:#0d1117}tr:hover{background:#1e293b33}@media(max-width:600px){.hero h1{font-size:1.8em}.container{padding:10px}.section{padding:15px}.diagram-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>🌐 APIs and HTTP</h1>
+<p class="subtitle">How your code talks to Claude's brain</p>
+<div style="margin-top:15px">
+<span class="badge badge-difficulty">Difficulty: ⭐ (1/5)</span>
+<span class="badge badge-time">⏱️ 60 minutes</span>
+<span class="badge badge-prereq">Prereq: Python Basics</span>
+</div>
+</div>
+<div class="container">
+<div class="progress-bar"><div class="progress-fill"></div></div>
+<p style="color:#8b949e;text-align:center;font-size:0.85em">Topic 2 of 57 — 00 Prerequisites</p>
+
+<div class="section">
+<h2>🧠 What is an API?</h2>
+<p>An API is like <strong style="color:#FFD700">a menu at a restaurant</strong>. You (the customer) look at the menu, choose what you want, and place an order. The kitchen (the server) prepares your food and delivers it. You never need to know HOW the kitchen works.</p>
+<br>
+<p>When you use Claude, your code sends a request to Anthropic's servers, and they send back a response. The API defines exactly how to make that request.</p>
+<div class="reveal-box">
+<div class="reveal-header" onclick="toggleReveal(this)"><h3>What does API stand for?</h3><span class="reveal-arrow">▶</span></div>
+<div class="reveal-content"><p><strong>Application Programming Interface</strong> — it is the interface (menu) that lets your application (you) communicate with another application (Claude's servers).</p></div>
+</div>
+<h3 style="color:#00f5ff;margin-top:20px">Key Terms</h3>
+<p>
+<span class="glossary-term">HTTP<span class="tooltip">HyperText Transfer Protocol — the language computers use to communicate over the internet</span></span> · 
+<span class="glossary-term">Request<span class="tooltip">A message your code sends TO the server, like placing an order</span></span> · 
+<span class="glossary-term">Response<span class="tooltip">The message the server sends BACK to you, like receiving your food</span></span> · 
+<span class="glossary-term">Endpoint<span class="tooltip">A specific URL that handles a specific type of request, like a specific counter at a restaurant</span></span> · 
+<span class="glossary-term">Status Code<span class="tooltip">A 3-digit number indicating whether the request succeeded (200) or failed (4xx/5xx)</span></span>
+</p>
+</div>
+
+<div class="section">
+<h2>🔍 How HTTP Request/Response Works</h2>
+<div class="diagram">
+<div class="diagram-row">
+<div class="diagram-box" style="border-color:#FFD700;color:#FFD700">🐍 Your Python Code</div>
+<div class="diagram-arrow">➡️</div>
+<div class="diagram-box">📤 HTTP POST Request<br><small style="color:#8b949e">Headers + Body (JSON)</small></div>
+<div class="diagram-arrow">➡️</div>
+<div class="diagram-box" style="border-color:#00ff88;color:#00ff88">🧠 Anthropic Servers</div>
+</div>
+<div class="diagram-arrow" style="font-size:2em">⬇️</div>
+<div class="diagram-row">
+<div class="diagram-box" style="border-color:#FFD700;color:#FFD700">🐍 Your Code Processes</div>
+<div class="diagram-arrow">⬅️</div>
+<div class="diagram-box">📥 HTTP Response<br><small style="color:#8b949e">Status 200 + JSON</small></div>
+<div class="diagram-arrow">⬅️</div>
+<div class="diagram-box" style="border-color:#00ff88;color:#00ff88">🧠 Claude Generates</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>📊 HTTP Methods</h2>
+<table>
+<tr><th>Method</th><th>Analogy</th><th>Use Case</th></tr>
+<tr><td style="color:#00f5ff;font-weight:bold">GET</td><td>"Can I see the menu?"</td><td>Retrieve data</td></tr>
+<tr><td style="color:#00ff88;font-weight:bold">POST</td><td>"I'd like to order pasta"</td><td>Send data / create (Claude uses this)</td></tr>
+<tr><td style="color:#FFD700;font-weight:bold">PUT</td><td>"Change my order to pizza"</td><td>Update/replace data</td></tr>
+<tr><td style="color:#ff6b6b;font-weight:bold">DELETE</td><td>"Cancel my order"</td><td>Remove data</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>💻 Code Example</h2>
+<div class="code-header"><span>example.py — GET Request</span><button class="copy-btn" onclick="copyCode(this,'code1')">Copy Code</button></div>
+<pre id="code1"><code><span style="color:#ff7b72">import</span> json
+<span style="color:#ff7b72">from</span> urllib.request <span style="color:#ff7b72">import</span> urlopen
+<span style="color:#ff7b72">from</span> urllib.parse <span style="color:#ff7b72">import</span> urlencode
+
+<span style="color:#8b949e"># Build the request URL</span>
+base_url = <span style="color:#a5d6ff">"https://api.open-meteo.com/v1/forecast"</span>
+params = {<span style="color:#a5d6ff">"latitude"</span>: <span style="color:#79c0ff">40.71</span>, <span style="color:#a5d6ff">"longitude"</span>: <span style="color:#79c0ff">-74.00</span>, <span style="color:#a5d6ff">"current_weather"</span>: <span style="color:#a5d6ff">"true"</span>}
+url = <span style="color:#a5d6ff">f"</span>{base_url}?{urlencode(params)}<span style="color:#a5d6ff">"</span>
+
+<span style="color:#ff7b72">try</span>:
+    response = urlopen(url, timeout=<span style="color:#79c0ff">10</span>)
+    data = json.loads(response.read().decode(<span style="color:#a5d6ff">"utf-8"</span>))
+    weather = data[<span style="color:#a5d6ff">"current_weather"</span>]
+    <span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Temperature: </span>{weather[<span style="color:#a5d6ff">'temperature'</span>]}<span style="color:#a5d6ff">°C"</span>)
+<span style="color:#ff7b72">except</span> Exception <span style="color:#ff7b72">as</span> e:
+    <span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Error: </span>{e}<span style="color:#a5d6ff">"</span>)</code></pre>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:0 0 8px 8px;padding:12px">
+<p style="color:#8b949e;font-size:0.85em">Expected Output:</p>
+<code style="color:#00ff88">Temperature: 12.3°C</code>
+</div>
+</div>
+
+<div class="section">
+<h2>⚠️ Common Mistakes</h2>
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this,'w1')">Wrong Way ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this,'r1')">Right Way ✅</div>
+</div>
+<div class="mistake-panel active" id="w1">
+<p style="color:#ff6b6b;margin-bottom:8px"><strong>Not checking status codes</strong></p>
+<pre><code>response = requests.get(url)
+data = response.json()  <span style="color:#8b949e"># Crashes on error!</span></code></pre>
+</div>
+<div class="mistake-panel" id="r1">
+<p style="color:#00ff88;margin-bottom:8px"><strong>Always check status first</strong></p>
+<pre><code>response = requests.get(url)
+<span style="color:#ff7b72">if</span> response.status_code == <span style="color:#79c0ff">200</span>:
+    data = response.json()
+<span style="color:#ff7b72">else</span>:
+    <span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Error: </span>{response.status_code}<span style="color:#a5d6ff">"</span>)</code></pre>
+</div>
+</div>
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this,'w2')">Wrong Way ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this,'r2')">Right Way ✅</div>
+</div>
+<div class="mistake-panel active" id="w2">
+<p style="color:#ff6b6b;margin-bottom:8px"><strong>Hardcoding API keys</strong></p>
+<pre><code>headers = {<span style="color:#a5d6ff">"x-api-key"</span>: <span style="color:#ff6b6b">"sk-ant-real-key"</span>}</code></pre>
+</div>
+<div class="mistake-panel" id="r2">
+<p style="color:#00ff88;margin-bottom:8px"><strong>Use environment variables</strong></p>
+<pre><code><span style="color:#ff7b72">import</span> os
+headers = {<span style="color:#a5d6ff">"x-api-key"</span>: os.getenv(<span style="color:#a5d6ff">"ANTHROPIC_API_KEY"</span>)}</code></pre>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>🧪 Quick Quiz</h2>
+<div class="quiz-card">
+<h3>Q1: Which HTTP method does Claude's API use?</h3>
+<div class="quiz-options" id="q1">
+<label><input type="radio" name="q1" value="a"> GET</label>
+<label><input type="radio" name="q1" value="b"> POST</label>
+<label><input type="radio" name="q1" value="c"> PUT</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q1','b','POST — you send data (prompt) and create a response.')">Check</button>
+<div class="quiz-feedback" id="q1-feedback"></div>
+</div>
+<div class="quiz-card">
+<h3>Q2: What does status code 429 mean?</h3>
+<div class="quiz-options" id="q2">
+<label><input type="radio" name="q2" value="a"> Server crashed</label>
+<label><input type="radio" name="q2" value="b"> Invalid API key</label>
+<label><input type="radio" name="q2" value="c"> Too many requests (rate limited)</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q2','c','429 = rate limited. Wait and retry with backoff.')">Check</button>
+<div class="quiz-feedback" id="q2-feedback"></div>
+</div>
+<div class="quiz-card">
+<h3>Q3: Where should you store API keys?</h3>
+<div class="quiz-options" id="q3">
+<label><input type="radio" name="q3" value="a"> Hardcoded in your Python file</label>
+<label><input type="radio" name="q3" value="b"> In environment variables or .env file</label>
+<label><input type="radio" name="q3" value="c"> In a comment in your code</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q3','b','Environment variables keep keys out of your code and git history.')">Check</button>
+<div class="quiz-feedback" id="q3-feedback"></div>
+</div>
+</div>
+
+<div class="nav">
+<a href="../01_Python_Basics/index.html" class="prev">← Python Basics</a>
+<a href="../03_JSON_And_Data_Formats/index.html" class="next">Next: JSON & Data Formats →</a>
+</div>
+</div>
+<script>
+function copyCode(btn,id){const code=document.getElementById(id).textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy Code',2000)})}
+function toggleReveal(h){const c=h.nextElementSibling,a=h.querySelector('.reveal-arrow');c.classList.toggle('open');a.classList.toggle('open')}
+function showMistake(tab,pid){const card=tab.closest('.mistake-card');card.querySelectorAll('.mistake-tab').forEach(t=>t.classList.remove('active'));card.querySelectorAll('.mistake-panel').forEach(p=>p.classList.remove('active'));tab.classList.add('active');document.getElementById(pid).classList.add('active')}
+function checkQuiz(qId,correct,explanation){const sel=document.querySelector(`input[name="${qId}"]:checked`),fb=document.getElementById(qId+'-feedback');if(!sel){fb.className='quiz-feedback wrong';fb.style.display='block';fb.textContent='Please select an answer.';return}if(sel.value===correct){fb.className='quiz-feedback correct';fb.textContent='Correct! '+explanation}else{fb.className='quiz-feedback wrong';fb.textContent='Incorrect. '+explanation}fb.style.display='block'}
+</script>
+</body>
+</html>

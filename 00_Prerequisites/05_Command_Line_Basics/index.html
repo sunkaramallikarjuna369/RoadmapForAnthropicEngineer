@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Line Basics — Anthropic AI Engineer Roadmap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}a{color:#00f5ff;text-decoration:none}a:hover{text-decoration:underline}.hero{background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a0e1a 100%);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}.hero h1{font-size:2.5em;background:linear-gradient(90deg,#FFD700,#00f5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero .subtitle{color:#aaa;margin-top:10px}.badge{display:inline-block;padding:5px 15px;border-radius:20px;font-size:0.85em;margin:5px}.badge-d{background:#FFD70033;color:#FFD700;border:1px solid #FFD700}.badge-t{background:#00f5ff22;color:#00f5ff;border:1px solid #00f5ff}.badge-p{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.container{max-width:900px;margin:0 auto;padding:20px}.section{background:#111827;border-radius:12px;padding:30px;margin:30px 0;border:1px solid #1e293b}.section h2{color:#FFD700;font-size:1.5em;margin-bottom:15px}pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;overflow-x:auto;margin:15px 0}code{font-family:'Fira Code',monospace;font-size:0.9em;color:#e6edf3}.ch{display:flex;justify-content:space-between;align-items:center;background:#161b22;padding:8px 16px;border-radius:8px 8px 0 0;border:1px solid #30363d;border-bottom:none;margin-top:15px}.ch span{color:#8b949e;font-size:0.85em}.cb{background:#238636;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:0.8em}.cb:hover{background:#2ea043}.gt{color:#FFD700;border-bottom:1px dashed #FFD700;cursor:help;position:relative;display:inline-block}.gt .tt{visibility:hidden;background:#1e293b;color:#e0e0e0;padding:10px;border-radius:6px;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);width:250px;font-size:0.85em;border:1px solid #FFD700;z-index:10;opacity:0;transition:opacity 0.3s}.gt:hover .tt{visibility:visible;opacity:1}.mc{background:#1a1a2e;border-radius:8px;margin:15px 0;overflow:hidden;border:1px solid #30363d}.mt{display:flex}.mtb{flex:1;padding:10px;text-align:center;cursor:pointer;font-weight:bold}.mtb.w{background:#ff6b6b22;color:#ff6b6b;border-bottom:2px solid #ff6b6b}.mtb.r{background:#00ff8822;color:#00ff88;border-bottom:2px solid #00ff88}.mtb.a{filter:brightness(1.5)}.mp{padding:15px;display:none}.mp.a{display:block}.qc{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;padding:20px;margin:15px 0}.qc h3{color:#FFD700;margin-bottom:10px}.qo label{display:block;padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer;border:1px solid transparent}.qo label:hover{background:#252540}.qo input{margin-right:10px}.qf{margin-top:10px;padding:10px;border-radius:6px;display:none}.qf.c{display:block;background:#00ff8822;color:#00ff88;border:1px solid #00ff88}.qf.x{display:block;background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.ck{background:#FFD700;color:#000;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:10px}.nav{display:flex;justify-content:space-between;padding:30px 0;margin-top:20px;border-top:1px solid #1e293b}.nav a{padding:10px 25px;border-radius:8px;font-weight:bold;transition:all 0.3s}.nav .p{background:#1e293b;color:#00f5ff;border:1px solid #00f5ff}.nav .n{background:#FFD700;color:#000}.nav a:hover{transform:translateY(-2px);text-decoration:none}.pb{background:#1e293b;height:6px;border-radius:3px;margin:20px 0}.pf{background:linear-gradient(90deg,#FFD700,#00f5ff);height:100%;border-radius:3px;width:9%}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px;text-align:left;border-bottom:1px solid #1e293b}th{color:#FFD700;background:#0d1117}@media(max-width:600px){.hero h1{font-size:1.8em}.container{padding:10px}.section{padding:15px}}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>💻 Command Line Basics</h1>
+<p class="subtitle">Your direct line to the computer</p>
+<div style="margin-top:15px">
+<span class="badge badge-d">Difficulty: ⭐ (1/5)</span>
+<span class="badge badge-t">⏱️ 45 minutes</span>
+<span class="badge badge-p">Prereq: Git & GitHub</span>
+</div>
+</div>
+<div class="container">
+<div class="pb"><div class="pf"></div></div>
+<p style="color:#8b949e;text-align:center;font-size:0.85em">Topic 5 of 57 — 00 Prerequisites</p>
+
+<div class="section">
+<h2>🧠 The Concept</h2>
+<p>The command line is like <strong style="color:#FFD700">a direct line to your computer's brain</strong>. While clicking through folders is like giving directions by pointing, the terminal lets you type exact instructions — faster, more powerful, and essential for AI development.</p><br><p>Every AI tool — Claude Code, pip, git, docker — runs in the terminal. Getting comfortable here is essential for your AI engineering journey.</p>
+<h3 style="color:#00f5ff;margin-top:20px">Key Terms</h3>
+<p><span class="gt">Terminal<span class="tt">A text-based interface for running commands on your computer</span></span> · <span class="gt">Shell<span class="tt">The program that interprets your commands (bash, zsh)</span></span> · <span class="gt">Virtual Environment<span class="tt">An isolated Python installation for each project, avoiding conflicts</span></span> · <span class="gt">pip<span class="tt">Python package installer — used to install libraries like anthropic</span></span> · <span class="gt">PATH<span class="tt">A list of directories where your computer looks for executables</span></span></p>
+</div>
+
+
+
+<div class="section">
+<h2>💻 Code Example</h2>
+<div class="ch"><span>example.py</span><button class="cb" onclick="copyCode(this,'code1')">Copy Code</button></div>
+<pre id="code1"><code><span style="color:#8b949e"># Essential commands for AI engineers</span>
+
+<span style="color:#8b949e"># Navigate</span>
+cd my-project        <span style="color:#8b949e"># Enter directory</span>
+ls -la               <span style="color:#8b949e"># List all files</span>
+pwd                  <span style="color:#8b949e"># Where am I?</span>
+
+<span style="color:#8b949e"># Set up Python project</span>
+python -m venv .venv
+source .venv/bin/activate
+pip install anthropic
+pip freeze > requirements.txt
+
+<span style="color:#8b949e"># Run your code</span>
+python main.py</code></pre>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:0 0 8px 8px;padding:12px">
+<p style="color:#8b949e;font-size:0.85em">Expected Output:</p>
+<code style="color:#00ff88">(.venv) $ python main.py<br>Ready to use Claude!</code>
+</div>
+</div>
+
+<div class="section">
+<h2>⚠️ Common Mistakes</h2>
+<div class="mc"><div class="mt"><div class="mtb w a" onclick="sm(this,'w1')">Wrong ❌</div><div class="mtb r" onclick="sm(this,'r1')">Right ✅</div></div>
+<div class="mp a" id="w1"><p style="color:#ff6b6b;margin-bottom:8px"><strong>Installing packages globally</strong></p><pre><code>pip install anthropic  <span style="color:#8b949e"># Installs for entire system!</span></code></pre></div>
+<div class="mp" id="r1"><p style="color:#00ff88;margin-bottom:8px"><strong>Use a virtual environment</strong></p><pre><code>python -m venv .venv
+source .venv/bin/activate
+pip install anthropic</code></pre></div></div>
+<div class="mc"><div class="mt"><div class="mtb w a" onclick="sm(this,'w2')">Wrong ❌</div><div class="mtb r" onclick="sm(this,'r2')">Right ✅</div></div>
+<div class="mp a" id="w2"><p style="color:#ff6b6b;margin-bottom:8px"><strong>Running commands in wrong directory</strong></p><pre><code>python main.py  <span style="color:#8b949e"># FileNotFoundError!</span></code></pre></div>
+<div class="mp" id="r2"><p style="color:#00ff88;margin-bottom:8px"><strong>Check your location first</strong></p><pre><code>pwd
+cd my-project
+python main.py</code></pre></div></div>
+</div>
+
+<div class="section">
+<h2>🧪 Quick Quiz</h2>
+<div class="qc"><h3>Q1: What creates a virtual environment?</h3><div class="qo" id="q1"><label><input type="radio" name="q1" value="a"> pip install venv</label>
+<label><input type="radio" name="q1" value="b"> python -m venv .venv</label>
+<label><input type="radio" name="q1" value="c"> virtualenv --create</label></div>
+<button class="ck" onclick="cq('q1','b','python -m venv .venv creates an isolated Python environment.')">Check</button><div class="qf" id="q1-f"></div></div><div class="qc"><h3>Q2: How do you save installed packages?</h3><div class="qo" id="q2"><label><input type="radio" name="q2" value="a"> pip save</label>
+<label><input type="radio" name="q2" value="b"> pip freeze > requirements.txt</label>
+<label><input type="radio" name="q2" value="c"> pip export</label></div>
+<button class="ck" onclick="cq('q2','b','pip freeze lists all packages, and > writes them to a file.')">Check</button><div class="qf" id="q2-f"></div></div><div class="qc"><h3>Q3: Why use virtual environments?</h3><div class="qo" id="q3"><label><input type="radio" name="q3" value="a"> They make code faster</label>
+<label><input type="radio" name="q3" value="b"> They avoid package conflicts between projects</label>
+<label><input type="radio" name="q3" value="c"> They are required by Python</label></div>
+<button class="ck" onclick="cq('q3','b','Each project gets its own isolated packages, preventing version conflicts.')">Check</button><div class="qf" id="q3-f"></div></div>
+</div>
+
+<div class="nav">
+<a href="../04_Git_And_GitHub/index.html" class="p">← Git & GitHub</a>
+<a href="../../01_Claude_API_Fundamentals/01_What_Is_Claude/index.html" class="n">Next: What Is Claude →</a>
+</div>
+</div>
+<script>
+function copyCode(b,id){const c=document.getElementById(id).textContent;navigator.clipboard.writeText(c).then(()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy Code',2000)})}
+function sm(t,pid){const c=t.closest('.mc');c.querySelectorAll('.mtb').forEach(x=>x.classList.remove('a'));c.querySelectorAll('.mp').forEach(x=>x.classList.remove('a'));t.classList.add('a');document.getElementById(pid).classList.add('a')}
+function cq(qId,cor,exp){const s=document.querySelector(`input[name="${qId}"]:checked`),f=document.getElementById(qId+'-f');if(!s){f.className='qf x';f.style.display='block';f.textContent='Please select an answer.';return}if(s.value===cor){f.className='qf c';f.textContent='Correct! '+exp}else{f.className='qf x';f.textContent='Incorrect. '+exp}f.style.display='block'}
+</script>
+</body>
+</html>

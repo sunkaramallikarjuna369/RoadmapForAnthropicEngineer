@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON and Data Formats — Anthropic AI Engineer Roadmap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}a{color:#00f5ff;text-decoration:none}a:hover{text-decoration:underline}.hero{background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a0e1a 100%);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}.hero h1{font-size:2.5em;background:linear-gradient(90deg,#FFD700,#00f5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero .subtitle{color:#aaa;margin-top:10px}.badge{display:inline-block;padding:5px 15px;border-radius:20px;font-size:0.85em;margin:5px}.badge-difficulty{background:#FFD70033;color:#FFD700;border:1px solid #FFD700}.badge-time{background:#00f5ff22;color:#00f5ff;border:1px solid #00f5ff}.badge-prereq{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.container{max-width:900px;margin:0 auto;padding:20px}.section{background:#111827;border-radius:12px;padding:30px;margin:30px 0;border:1px solid #1e293b}.section h2{color:#FFD700;font-size:1.5em;margin-bottom:15px}pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;overflow-x:auto;margin:15px 0}code{font-family:'Fira Code',monospace;font-size:0.9em;color:#e6edf3}.code-header{display:flex;justify-content:space-between;align-items:center;background:#161b22;padding:8px 16px;border-radius:8px 8px 0 0;border:1px solid #30363d;border-bottom:none;margin-top:15px}.code-header span{color:#8b949e;font-size:0.85em}.copy-btn{background:#238636;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:0.8em}.copy-btn:hover{background:#2ea043}.glossary-term{color:#FFD700;border-bottom:1px dashed #FFD700;cursor:help;position:relative;display:inline-block}.glossary-term .tooltip{visibility:hidden;background:#1e293b;color:#e0e0e0;padding:10px;border-radius:6px;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);width:250px;font-size:0.85em;border:1px solid #FFD700;z-index:10;opacity:0;transition:opacity 0.3s}.glossary-term:hover .tooltip{visibility:visible;opacity:1}.mistake-card{background:#1a1a2e;border-radius:8px;margin:15px 0;overflow:hidden;border:1px solid #30363d}.mistake-tabs{display:flex}.mistake-tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-weight:bold}.mistake-tab.wrong{background:#ff6b6b22;color:#ff6b6b;border-bottom:2px solid #ff6b6b}.mistake-tab.right{background:#00ff8822;color:#00ff88;border-bottom:2px solid #00ff88}.mistake-tab.active{filter:brightness(1.5)}.mistake-panel{padding:15px;display:none}.mistake-panel.active{display:block}.quiz-card{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;padding:20px;margin:15px 0}.quiz-card h3{color:#FFD700;margin-bottom:10px}.quiz-options label{display:block;padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer;border:1px solid transparent}.quiz-options label:hover{background:#252540}.quiz-options input{margin-right:10px}.quiz-feedback{margin-top:10px;padding:10px;border-radius:6px;display:none}.quiz-feedback.correct{display:block;background:#00ff8822;color:#00ff88;border:1px solid #00ff88}.quiz-feedback.wrong{display:block;background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}.check-btn{background:#FFD700;color:#000;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:10px}.nav{display:flex;justify-content:space-between;padding:30px 0;margin-top:20px;border-top:1px solid #1e293b}.nav a{padding:10px 25px;border-radius:8px;font-weight:bold;transition:all 0.3s}.nav .prev{background:#1e293b;color:#00f5ff;border:1px solid #00f5ff}.nav .next{background:#FFD700;color:#000}.nav a:hover{transform:translateY(-2px);text-decoration:none}.progress-bar{background:#1e293b;height:6px;border-radius:3px;margin:20px 0}.progress-fill{background:linear-gradient(90deg,#FFD700,#00f5ff);height:100%;border-radius:3px;width:5%}.diagram{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}.diagram-box{background:#1e293b;border:2px solid #00f5ff;border-radius:8px;padding:12px 20px;text-align:center;color:#00f5ff;font-weight:bold;min-width:140px}.diagram-arrow{color:#FFD700;font-size:1.5em;display:flex;align-items:center}table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px;text-align:left;border-bottom:1px solid #1e293b}th{color:#FFD700;background:#0d1117}@media(max-width:600px){.hero h1{font-size:1.8em}.container{padding:10px}.section{padding:15px}}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>📋 JSON and Data Formats</h1>
+<p class="subtitle">The universal language of AI APIs</p>
+<div style="margin-top:15px">
+<span class="badge badge-difficulty">Difficulty: ⭐ (1/5)</span>
+<span class="badge badge-time">⏱️ 45 minutes</span>
+<span class="badge badge-prereq">Prereq: APIs and HTTP</span>
+</div>
+</div>
+<div class="container">
+<div class="progress-bar"><div class="progress-fill"></div></div>
+<p style="color:#8b949e;text-align:center;font-size:0.85em">Topic 3 of 57 — 00 Prerequisites</p>
+
+<div class="section">
+<h2>🧠 What is JSON?</h2>
+<p>JSON is like <strong style="color:#FFD700">a universal standardized form that every computer can read</strong>. When you fill out a form at the doctor's office, the fields (name, age, address) are always structured. JSON works the same way — structured data both your code and Claude's servers understand.</p>
+<br>
+<p>Every Claude API call sends JSON and receives JSON. It is the data language of AI.</p>
+<h3 style="color:#00f5ff;margin-top:20px">Key Terms</h3>
+<p>
+<span class="glossary-term">JSON<span class="tooltip">JavaScript Object Notation — a lightweight text format for structured data</span></span> · 
+<span class="glossary-term">Serialization<span class="tooltip">Converting a Python object (dict) into a JSON string for transmission</span></span> · 
+<span class="glossary-term">Parsing<span class="tooltip">Converting a JSON string back into a Python object you can work with</span></span> · 
+<span class="glossary-term">Nested JSON<span class="tooltip">JSON objects containing other objects or arrays, like folders inside folders</span></span>
+</p>
+</div>
+
+<div class="section">
+<h2>🔍 JSON ↔ Python Mapping</h2>
+<table>
+<tr><th>JSON Type</th><th>Python Type</th><th>Example</th></tr>
+<tr><td style="color:#00f5ff">object { }</td><td>dict</td><td>{"name": "Claude"}</td></tr>
+<tr><td style="color:#00f5ff">array [ ]</td><td>list</td><td>["haiku", "sonnet"]</td></tr>
+<tr><td style="color:#00f5ff">string</td><td>str</td><td>"hello"</td></tr>
+<tr><td style="color:#00f5ff">number</td><td>int / float</td><td>42, 3.14</td></tr>
+<tr><td style="color:#00f5ff">true / false</td><td>True / False</td><td>true → True</td></tr>
+<tr><td style="color:#00f5ff">null</td><td>None</td><td>null → None</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>💻 Code Example</h2>
+<div class="code-header"><span>example.py</span><button class="copy-btn" onclick="copyCode(this,'code1')">Copy Code</button></div>
+<pre id="code1"><code><span style="color:#ff7b72">import</span> json
+
+<span style="color:#8b949e"># Python dict (same structure as JSON)</span>
+response = {
+    <span style="color:#a5d6ff">"content"</span>: [{<span style="color:#a5d6ff">"type"</span>: <span style="color:#a5d6ff">"text"</span>, <span style="color:#a5d6ff">"text"</span>: <span style="color:#a5d6ff">"Paris is the capital."</span>}],
+    <span style="color:#a5d6ff">"usage"</span>: {<span style="color:#a5d6ff">"input_tokens"</span>: <span style="color:#79c0ff">10</span>, <span style="color:#a5d6ff">"output_tokens"</span>: <span style="color:#79c0ff">6</span>}
+}
+
+<span style="color:#8b949e"># Access nested data</span>
+text = response[<span style="color:#a5d6ff">"content"</span>][<span style="color:#79c0ff">0</span>][<span style="color:#a5d6ff">"text"</span>]
+<span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Answer: </span>{text}<span style="color:#a5d6ff">"</span>)
+
+<span style="color:#8b949e"># Convert to JSON string</span>
+json_str = json.dumps(response, indent=<span style="color:#79c0ff">2</span>)
+<span style="color:#ff7b72">print</span>(json_str)
+
+<span style="color:#8b949e"># Parse JSON string back</span>
+parsed = json.loads(json_str)
+<span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Tokens: </span>{parsed[<span style="color:#a5d6ff">'usage'</span>][<span style="color:#a5d6ff">'input_tokens'</span>]}<span style="color:#a5d6ff">"</span>)</code></pre>
+<div style="background:#0d1117;border:1px solid #30363d;border-radius:0 0 8px 8px;padding:12px">
+<p style="color:#8b949e;font-size:0.85em">Expected Output:</p>
+<code style="color:#00ff88">Answer: Paris is the capital.<br>Tokens: 10</code>
+</div>
+</div>
+
+<div class="section">
+<h2>⚠️ Common Mistakes</h2>
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this,'w1')">Wrong ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this,'r1')">Right ✅</div>
+</div>
+<div class="mistake-panel active" id="w1"><p style="color:#ff6b6b;margin-bottom:8px"><strong>Accessing JSON string like a dict</strong></p><pre><code>json_str = '{"name": "Claude"}'
+print(json_str["name"])  <span style="color:#8b949e"># TypeError!</span></code></pre></div>
+<div class="mistake-panel" id="r1"><p style="color:#00ff88;margin-bottom:8px"><strong>Parse first, then access</strong></p><pre><code>json_str = '{"name": "Claude"}'
+data = json.loads(json_str)
+print(data["name"])  <span style="color:#8b949e"># "Claude"</span></code></pre></div>
+</div>
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this,'w2')">Wrong ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this,'r2')">Right ✅</div>
+</div>
+<div class="mistake-panel active" id="w2"><p style="color:#ff6b6b;margin-bottom:8px"><strong>Using single quotes in JSON</strong></p><pre><code>bad = "{'name': 'Claude'}"
+json.loads(bad)  <span style="color:#8b949e"># JSONDecodeError!</span></code></pre></div>
+<div class="mistake-panel" id="r2"><p style="color:#00ff88;margin-bottom:8px"><strong>JSON requires double quotes</strong></p><pre><code>good = '{"name": "Claude"}'
+json.loads(good)  <span style="color:#8b949e"># Works!</span></code></pre></div>
+</div>
+</div>
+
+<div class="section">
+<h2>🧪 Quick Quiz</h2>
+<div class="quiz-card">
+<h3>Q1: What converts a Python dict to a JSON string?</h3>
+<div class="quiz-options" id="q1">
+<label><input type="radio" name="q1" value="a"> json.loads()</label>
+<label><input type="radio" name="q1" value="b"> json.dumps()</label>
+<label><input type="radio" name="q1" value="c"> json.parse()</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q1','b','json.dumps() converts Python to JSON string. The s stands for string.')">Check</button>
+<div class="quiz-feedback" id="q1-feedback"></div>
+</div>
+<div class="quiz-card">
+<h3>Q2: What Python type does a JSON object { } become?</h3>
+<div class="quiz-options" id="q2">
+<label><input type="radio" name="q2" value="a"> list</label>
+<label><input type="radio" name="q2" value="b"> tuple</label>
+<label><input type="radio" name="q2" value="c"> dict</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q2','c','JSON objects map to Python dictionaries — both use key-value pairs.')">Check</button>
+<div class="quiz-feedback" id="q2-feedback"></div>
+</div>
+<div class="quiz-card">
+<h3>Q3: How do you safely access a key that might not exist?</h3>
+<div class="quiz-options" id="q3">
+<label><input type="radio" name="q3" value="a"> data["key"]</label>
+<label><input type="radio" name="q3" value="b"> data.get("key", default)</label>
+<label><input type="radio" name="q3" value="c"> data.key</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q3','b','.get() returns a default value if the key is missing, preventing KeyError.')">Check</button>
+<div class="quiz-feedback" id="q3-feedback"></div>
+</div>
+</div>
+
+<div class="nav">
+<a href="../02_APIs_And_HTTP/index.html" class="prev">← APIs and HTTP</a>
+<a href="../04_Git_And_GitHub/index.html" class="next">Next: Git and GitHub →</a>
+</div>
+</div>
+<script>
+function copyCode(btn,id){const code=document.getElementById(id).textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy Code',2000)})}
+function showMistake(tab,pid){const card=tab.closest('.mistake-card');card.querySelectorAll('.mistake-tab').forEach(t=>t.classList.remove('active'));card.querySelectorAll('.mistake-panel').forEach(p=>p.classList.remove('active'));tab.classList.add('active');document.getElementById(pid).classList.add('active')}
+function checkQuiz(qId,correct,explanation){const sel=document.querySelector(`input[name="${qId}"]:checked`),fb=document.getElementById(qId+'-feedback');if(!sel){fb.className='quiz-feedback wrong';fb.style.display='block';fb.textContent='Please select an answer.';return}if(sel.value===correct){fb.className='quiz-feedback correct';fb.textContent='Correct! '+explanation}else{fb.className='quiz-feedback wrong';fb.textContent='Incorrect. '+explanation}fb.style.display='block'}
+</script>
+</body>
+</html>

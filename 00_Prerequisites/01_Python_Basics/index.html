@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Basics — Anthropic AI Engineer Roadmap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.7}
+a{color:#00f5ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a0e1a 100%);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}
+.hero h1{font-size:2.5em;background:linear-gradient(90deg,#FFD700,#00f5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{color:#aaa;margin-top:10px;font-size:1.1em}
+.badge{display:inline-block;padding:5px 15px;border-radius:20px;font-size:0.85em;margin:5px}
+.badge-difficulty{background:#FFD70033;color:#FFD700;border:1px solid #FFD700}
+.badge-time{background:#00f5ff22;color:#00f5ff;border:1px solid #00f5ff}
+.badge-prereq{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}
+
+/* Container */
+.container{max-width:900px;margin:0 auto;padding:20px}
+
+/* Sections */
+.section{background:#111827;border-radius:12px;padding:30px;margin:30px 0;border:1px solid #1e293b}
+.section h2{color:#FFD700;font-size:1.5em;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+
+/* Code blocks */
+pre{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;overflow-x:auto;margin:15px 0;position:relative}
+code{font-family:'Fira Code','Courier New',monospace;font-size:0.9em;color:#e6edf3}
+.code-header{display:flex;justify-content:space-between;align-items:center;background:#161b22;padding:8px 16px;border-radius:8px 8px 0 0;border:1px solid #30363d;border-bottom:none;margin-top:15px}
+.code-header span{color:#8b949e;font-size:0.85em}
+.copy-btn{background:#238636;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:0.8em}
+.copy-btn:hover{background:#2ea043}
+.copy-btn.copied{background:#00f5ff;color:#000}
+
+/* Interactive elements */
+.reveal-box{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;margin:10px 0;overflow:hidden}
+.reveal-header{padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background 0.3s}
+.reveal-header:hover{background:#252540}
+.reveal-header h3{color:#00f5ff;font-size:1em}
+.reveal-arrow{color:#00f5ff;transition:transform 0.3s;font-size:1.2em}
+.reveal-arrow.open{transform:rotate(90deg)}
+.reveal-content{padding:0 15px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease}
+.reveal-content.open{max-height:2000px;padding:15px}
+
+/* Glossary */
+.glossary-term{color:#FFD700;border-bottom:1px dashed #FFD700;cursor:help;position:relative;display:inline-block}
+.glossary-term .tooltip{visibility:hidden;background:#1e293b;color:#e0e0e0;padding:10px;border-radius:6px;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);width:250px;font-size:0.85em;border:1px solid #FFD700;z-index:10;opacity:0;transition:opacity 0.3s}
+.glossary-term:hover .tooltip{visibility:visible;opacity:1}
+
+/* Mistake cards */
+.mistake-card{background:#1a1a2e;border-radius:8px;margin:15px 0;overflow:hidden;border:1px solid #30363d}
+.mistake-tabs{display:flex}
+.mistake-tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-weight:bold;transition:background 0.3s}
+.mistake-tab.wrong{background:#ff6b6b22;color:#ff6b6b;border-bottom:2px solid #ff6b6b}
+.mistake-tab.right{background:#00ff8822;color:#00ff88;border-bottom:2px solid #00ff88}
+.mistake-tab.active{filter:brightness(1.5)}
+.mistake-panel{padding:15px;display:none}
+.mistake-panel.active{display:block}
+
+/* Quiz */
+.quiz-card{background:#1a1a2e;border:1px solid #30363d;border-radius:8px;padding:20px;margin:15px 0}
+.quiz-card h3{color:#FFD700;margin-bottom:10px}
+.quiz-options label{display:block;padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer;transition:background 0.2s;border:1px solid transparent}
+.quiz-options label:hover{background:#252540;border-color:#30363d}
+.quiz-options input{margin-right:10px}
+.quiz-feedback{margin-top:10px;padding:10px;border-radius:6px;display:none}
+.quiz-feedback.correct{display:block;background:#00ff8822;color:#00ff88;border:1px solid #00ff88}
+.quiz-feedback.wrong{display:block;background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b}
+.check-btn{background:#FFD700;color:#000;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:10px}
+.check-btn:hover{background:#ffed4a}
+
+/* Navigation */
+.nav{display:flex;justify-content:space-between;padding:30px 0;margin-top:20px;border-top:1px solid #1e293b}
+.nav a{padding:10px 25px;border-radius:8px;font-weight:bold;transition:all 0.3s}
+.nav .prev{background:#1e293b;color:#00f5ff;border:1px solid #00f5ff}
+.nav .next{background:#FFD700;color:#000}
+.nav a:hover{transform:translateY(-2px);text-decoration:none;filter:brightness(1.2)}
+
+/* Progress */
+.progress-bar{background:#1e293b;height:6px;border-radius:3px;margin:20px 0;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#FFD700,#00f5ff);height:100%;border-radius:3px;width:2%;transition:width 1s ease}
+
+/* Diagram */
+.diagram{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
+.diagram-box{background:#1e293b;border:2px solid #00f5ff;border-radius:8px;padding:12px 24px;text-align:center;min-width:200px;color:#00f5ff;font-weight:bold}
+.diagram-arrow{color:#FFD700;font-size:1.5em}
+
+/* Responsive */
+@media(max-width:600px){.hero h1{font-size:1.8em}.container{padding:10px}.section{padding:15px}}
+</style>
+</head>
+<body>
+
+<!-- Hero Banner -->
+<div class="hero">
+<h1>🐍 Python Basics</h1>
+<p class="subtitle">The foundation for your AI engineering journey</p>
+<div style="margin-top:15px">
+<span class="badge badge-difficulty">Difficulty: ⭐ (1/5)</span>
+<span class="badge badge-time">⏱️ 60 minutes</span>
+<span class="badge badge-prereq">Prerequisites: None</span>
+</div>
+</div>
+
+<!-- Progress Bar -->
+<div class="container">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<p style="color:#8b949e;text-align:center;font-size:0.85em">Topic 1 of 57 — 00 Prerequisites</p>
+
+<!-- Section 1: Concept Explainer -->
+<div class="section">
+<h2>🧠 What is Python?</h2>
+<p>Python is a programming language that reads almost like English. Think of it as <strong style="color:#FFD700">giving instructions to a very literal friend</strong>. If you say "make me a sandwich," a human knows what you mean. But Python needs exact instructions: open the bread bag, take out two slices, apply peanut butter...</p>
+<br>
+<p>Python is the #1 language for AI because almost every AI library — including the <span class="glossary-term">Anthropic SDK<span class="tooltip">The official Python library for interacting with Claude's API. Install it with: pip install anthropic</span></span> — is built for Python first.</p>
+
+<div class="reveal-box">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<h3>Why not JavaScript or another language?</h3>
+<span class="reveal-arrow">▶</span>
+</div>
+<div class="reveal-content">
+<p>While you <em>can</em> use Claude's API from any language, Python has the richest ecosystem for AI:</p>
+<ul style="margin:10px 0 0 20px;color:#aaa">
+<li>Official Anthropic SDK is Python-first</li>
+<li>Data science libraries (pandas, numpy) are Python</li>
+<li>Most AI tutorials and examples use Python</li>
+<li>Python's simplicity lets you focus on AI concepts, not syntax</li>
+</ul>
+</div>
+</div>
+
+<h3 style="color:#00f5ff;margin-top:20px">Key Terms</h3>
+<p>
+<span class="glossary-term">Variable<span class="tooltip">A named container for data, like a labeled box. Example: name = "Claude"</span></span> · 
+<span class="glossary-term">Function<span class="tooltip">A reusable block of code that performs a specific task. Defined with: def my_function():</span></span> · 
+<span class="glossary-term">Loop<span class="tooltip">Repeats a block of code for each item in a collection. Example: for item in list:</span></span> · 
+<span class="glossary-term">Dictionary<span class="tooltip">A collection of key-value pairs, like a real dictionary maps words to definitions. Written as: {"key": "value"}</span></span> · 
+<span class="glossary-term">List<span class="tooltip">An ordered collection of items. Written as: [1, 2, 3] or ["a", "b", "c"]</span></span>
+</p>
+</div>
+
+<!-- Section 2: Interactive Code Playground -->
+<div class="section">
+<h2>💻 Interactive Code Example</h2>
+<p>Click "Next Step" to walk through each part of the code:</p>
+
+<div class="code-header">
+<span>example.py</span>
+<button class="copy-btn" onclick="copyCode(this, 'code1')">Copy Code</button>
+</div>
+<pre id="code1"><code id="codeLines">
+<span class="code-line" data-step="1"><span style="color:#8b949e"># Step 1: Create variables for an AI config</span></span>
+<span class="code-line" data-step="1">model_name = <span style="color:#a5d6ff">"claude-3-5-sonnet"</span></span>
+<span class="code-line" data-step="1">max_tokens = <span style="color:#79c0ff">1024</span></span>
+<span class="code-line" data-step="1">temperature = <span style="color:#79c0ff">0.7</span></span>
+<span class="code-line" data-step="2"></span>
+<span class="code-line" data-step="2"><span style="color:#8b949e"># Step 2: Create a function to estimate API cost</span></span>
+<span class="code-line" data-step="2"><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff">calculate_cost</span>(input_tokens, output_tokens):</span>
+<span class="code-line" data-step="2">    input_cost = (input_tokens / <span style="color:#79c0ff">1_000_000</span>) * <span style="color:#79c0ff">3.00</span></span>
+<span class="code-line" data-step="2">    output_cost = (output_tokens / <span style="color:#79c0ff">1_000_000</span>) * <span style="color:#79c0ff">15.00</span></span>
+<span class="code-line" data-step="2">    <span style="color:#ff7b72">return</span> input_cost + output_cost</span>
+<span class="code-line" data-step="3"></span>
+<span class="code-line" data-step="3"><span style="color:#8b949e"># Step 3: Use the function</span></span>
+<span class="code-line" data-step="3">cost = calculate_cost(<span style="color:#79c0ff">500</span>, <span style="color:#79c0ff">200</span>)</span>
+<span class="code-line" data-step="3"><span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Cost: $</span>{cost:.6f}<span style="color:#a5d6ff">"</span>)</span>
+<span class="code-line" data-step="4"></span>
+<span class="code-line" data-step="4"><span style="color:#8b949e"># Step 4: Loop through models and recommend</span></span>
+<span class="code-line" data-step="4">models = [<span style="color:#a5d6ff">"haiku"</span>, <span style="color:#a5d6ff">"sonnet"</span>, <span style="color:#a5d6ff">"opus"</span>]</span>
+<span class="code-line" data-step="4"><span style="color:#ff7b72">for</span> m <span style="color:#ff7b72">in</span> models:</span>
+<span class="code-line" data-step="4">    <span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">f"Model: </span>{m}<span style="color:#a5d6ff">"</span>)</span>
+</code></pre>
+
+<div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+<button class="copy-btn" onclick="nextStep()" id="stepBtn" style="background:#00f5ff;color:#000">Next Step ▶</button>
+<span id="stepInfo" style="color:#8b949e;font-size:0.9em">Step 1 of 4: Creating variables</span>
+</div>
+
+<div style="margin-top:15px;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px">
+<p style="color:#8b949e;font-size:0.85em;margin-bottom:5px">Expected Output:</p>
+<code style="color:#00ff88">Cost: $0.004500<br>Model: haiku<br>Model: sonnet<br>Model: opus</code>
+</div>
+</div>
+
+<!-- Section 3: Visual Diagram -->
+<div class="section">
+<h2>🔍 How Python Runs Your Code</h2>
+<div class="diagram">
+<div class="diagram-box" style="border-color:#FFD700;color:#FFD700">📄 Your Python Code (.py file)</div>
+<div class="diagram-arrow">⬇</div>
+<div class="diagram-box">🔍 Python Interpreter reads line 1</div>
+<div class="diagram-arrow">⬇</div>
+<div class="diagram-box">⚡ Executes line 1</div>
+<div class="diagram-arrow">⬇</div>
+<div class="diagram-box">🔍 Python Interpreter reads line 2</div>
+<div class="diagram-arrow">⬇</div>
+<div class="diagram-box">⚡ Executes line 2</div>
+<div class="diagram-arrow">⬇</div>
+<div class="diagram-box" style="border-color:#00ff88;color:#00ff88">✅ Continues until end of file</div>
+</div>
+</div>
+
+<!-- Section 4: Common Mistakes -->
+<div class="section">
+<h2>⚠️ Common Mistakes</h2>
+
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this, 'wrong1')">Wrong Way ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this, 'right1')">Right Way ✅</div>
+</div>
+<div class="mistake-panel active" id="wrong1">
+<p style="color:#ff6b6b;margin-bottom:8px"><strong>Mutable Default Argument</strong></p>
+<pre><code><span style="color:#ff7b72">def</span> add_message(msg, history=<span style="color:#ff6b6b">[]</span>):
+    history.append(msg)
+    <span style="color:#ff7b72">return</span> history
+<span style="color:#8b949e"># Bug: list is shared across calls!</span></code></pre>
+</div>
+<div class="mistake-panel" id="right1">
+<p style="color:#00ff88;margin-bottom:8px"><strong>Use None as default</strong></p>
+<pre><code><span style="color:#ff7b72">def</span> add_message(msg, history=<span style="color:#00ff88">None</span>):
+    <span style="color:#ff7b72">if</span> history <span style="color:#ff7b72">is None</span>:
+        history = []
+    history.append(msg)
+    <span style="color:#ff7b72">return</span> history</code></pre>
+</div>
+</div>
+
+<div class="mistake-card">
+<div class="mistake-tabs">
+<div class="mistake-tab wrong active" onclick="showMistake(this, 'wrong2')">Wrong Way ❌</div>
+<div class="mistake-tab right" onclick="showMistake(this, 'right2')">Right Way ✅</div>
+</div>
+<div class="mistake-panel active" id="wrong2">
+<p style="color:#ff6b6b;margin-bottom:8px"><strong>No Error Handling</strong></p>
+<pre><code>response = call_api(prompt)
+<span style="color:#ff7b72">print</span>(response.text)
+<span style="color:#8b949e"># Crashes if API is down!</span></code></pre>
+</div>
+<div class="mistake-panel" id="right2">
+<p style="color:#00ff88;margin-bottom:8px"><strong>Wrap in try/except</strong></p>
+<pre><code><span style="color:#ff7b72">try</span>:
+    response = call_api(prompt)
+    <span style="color:#ff7b72">print</span>(response.text)
+<span style="color:#ff7b72">except</span> ConnectionError:
+    <span style="color:#ff7b72">print</span>(<span style="color:#a5d6ff">"API unavailable"</span>)</code></pre>
+</div>
+</div>
+</div>
+
+<!-- Section 5: Mini Quiz -->
+<div class="section">
+<h2>🧪 Quick Quiz</h2>
+
+<div class="quiz-card">
+<h3>Q1: What does <code>x = "5" * 3</code> produce?</h3>
+<div class="quiz-options" id="q1">
+<label><input type="radio" name="q1" value="a"> 15</label>
+<label><input type="radio" name="q1" value="b"> "555"</label>
+<label><input type="radio" name="q1" value="c"> Error</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q1','b','String repetition: multiplying a string by an integer repeats it.')">Check Answer</button>
+<div class="quiz-feedback" id="q1-feedback"></div>
+</div>
+
+<div class="quiz-card">
+<h3>Q2: Which is the correct way to access a dictionary value safely?</h3>
+<div class="quiz-options" id="q2">
+<label><input type="radio" name="q2" value="a"> config["key"]</label>
+<label><input type="radio" name="q2" value="b"> config.get("key", default_value)</label>
+<label><input type="radio" name="q2" value="c"> config.key</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q2','b','.get() returns a default value if the key does not exist, preventing KeyError.')">Check Answer</button>
+<div class="quiz-feedback" id="q2-feedback"></div>
+</div>
+
+<div class="quiz-card">
+<h3>Q3: What does the <code>finally</code> block do in try/except/finally?</h3>
+<div class="quiz-options" id="q3">
+<label><input type="radio" name="q3" value="a"> Runs only if no error occurred</label>
+<label><input type="radio" name="q3" value="b"> Runs only if an error occurred</label>
+<label><input type="radio" name="q3" value="c"> Always runs, regardless of errors</label>
+</div>
+<button class="check-btn" onclick="checkQuiz('q3','c','The finally block executes no matter what — use it for cleanup tasks like closing files.')">Check Answer</button>
+<div class="quiz-feedback" id="q3-feedback"></div>
+</div>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+<a href="../../README.md" class="prev">← Back to Roadmap</a>
+<a href="../02_APIs_And_HTTP/index.html" class="next">Next: APIs & HTTP →</a>
+</div>
+</div>
+
+<script>
+// Copy code to clipboard
+function copyCode(btn,id){
+  const code=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(code).then(()=>{
+    btn.textContent='Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy Code';btn.classList.remove('copied')},2000);
+  });
+}
+
+// Step-through code walkthrough
+let currentStep=0;
+const stepDescriptions=['Step 1 of 4: Creating variables','Step 2 of 4: Defining a function','Step 3 of 4: Calling the function','Step 4 of 4: Looping through a list'];
+function nextStep(){
+  currentStep++;
+  if(currentStep>4)currentStep=1;
+  document.querySelectorAll('.code-line').forEach(line=>{
+    const step=parseInt(line.dataset.step);
+    if(step===currentStep){line.style.background='#1a3a1a';line.style.display='block'}
+    else if(step<currentStep){line.style.background='transparent';line.style.display='block'}
+    else{line.style.background='transparent';line.style.opacity='0.3';line.style.display='block'}
+  });
+  document.getElementById('stepInfo').textContent=stepDescriptions[currentStep-1];
+}
+
+// Toggle reveal boxes
+function toggleReveal(header){
+  const content=header.nextElementSibling;
+  const arrow=header.querySelector('.reveal-arrow');
+  content.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// Mistake card tabs
+function showMistake(tab,panelId){
+  const card=tab.closest('.mistake-card');
+  card.querySelectorAll('.mistake-tab').forEach(t=>t.classList.remove('active'));
+  card.querySelectorAll('.mistake-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// Quiz checker
+function checkQuiz(qId,correct,explanation){
+  const selected=document.querySelector(`input[name="${qId}"]:checked`);
+  const feedback=document.getElementById(qId+'-feedback');
+  if(!selected){feedback.className='quiz-feedback wrong';feedback.style.display='block';feedback.textContent='Please select an answer.';return}
+  if(selected.value===correct){
+    feedback.className='quiz-feedback correct';
+    feedback.textContent='✓ Correct! '+explanation;
+  }else{
+    feedback.className='quiz-feedback wrong';
+    feedback.textContent='✗ Incorrect. '+explanation;
+  }
+  feedback.style.display='block';
+}
+
+// Animate progress bar on load
+window.addEventListener('load',()=>{document.getElementById('progress').style.width='2%'});
+</script>
+</body>
+</html>
