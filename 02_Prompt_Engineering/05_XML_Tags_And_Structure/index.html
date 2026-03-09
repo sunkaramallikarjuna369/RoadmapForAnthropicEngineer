@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🏷️ XML Tags And Structure</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0e1a;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}.hero{background:linear-gradient(135deg,#0d1117,#1a2744,#0a0e1a);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}.hero h1{font-size:2.2rem;color:#FFD700;margin-bottom:10px}.hero p{color:#00f5ff}.badges{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.badge{background:#1a2744;border:1px solid #00f5ff;color:#00f5ff;padding:5px 12px;border-radius:20px;font-size:.82rem}.container{max-width:900px;margin:0 auto;padding:40px 20px}.section{background:#0d1117;border:1px solid #1e2d4a;border-radius:12px;padding:28px;margin-bottom:28px}.section h2{color:#FFD700;font-size:1.4rem;margin-bottom:16px;border-bottom:1px solid #1e2d4a;padding-bottom:8px}.cb{background:#111827;border-left:4px solid #00f5ff;padding:16px;border-radius:6px;margin:12px 0}pre{background:#0d1b2a;border:1px solid #1e2d4a;border-radius:8px;padding:16px;overflow-x:auto;position:relative}code{color:#00f5ff;font-family:'Courier New',monospace;font-size:.88rem}.copy-btn{position:absolute;top:8px;right:8px;background:#FFD700;color:#0a0e1a;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold;font-size:.78rem}.m{background:#1a0d0d;border:1px solid #ff4444;border-radius:8px;padding:14px;margin:8px 0}.m.ok{background:#0d1a0d;border-color:#00ff88}.m h4{margin-bottom:6px}.qc{background:#111827;border:1px solid #1e2d4a;border-radius:8px;padding:16px;margin:8px 0}.qc h4{color:#FFD700;margin-bottom:10px}.qb{background:#1e2d4a;border:1px solid #00f5ff;color:#00f5ff;padding:8px 14px;border-radius:5px;cursor:pointer;margin:4px;font-size:.86rem}.qb:hover{background:#00f5ff;color:#0a0e1a}.ans{display:none;background:#0d1b2a;border-left:4px solid #FFD700;padding:12px;margin-top:8px;border-radius:5px}.nav{display:flex;justify-content:space-between;padding:28px 20px;flex-wrap:wrap;gap:12px}.nav a{background:#1a2744;border:2px solid #FFD700;color:#FFD700;padding:10px 20px;border-radius:7px;text-decoration:none;font-weight:bold}.nav a:hover{background:#FFD700;color:#0a0e1a}table{width:100%;border-collapse:collapse;margin:12px 0}th{background:#1a2744;color:#FFD700;padding:10px;text-align:left;border:1px solid #1e2d4a}td{padding:8px 10px;border:1px solid #1e2d4a}
+</style></head><body>
+<div class="hero"><h1>🏷️ XML Tags And Structure</h1><p>02_Prompt_Engineering — Anthropic AI Engineer Roadmap</p>
+<div class="badges"><span class="badge">Topic 5/07</span><span class="badge">🤖 mallik</span></div></div>
+<div class="container">
+<div class="section"><h2>🧠 The Concept</h2><div class="cb"><p>XML tags let you organize complex prompts into clear sections. Claude was trained on XML-heavy data, so it understands and respects XML structure extremely well.</p><p><em>Analogy: Like using labeled folders in a filing cabinet — everything has a clear place, and Claude knows exactly where to find each piece of information.</em></p></div></div>
+<div class="section"><h2>💻 Code Example</h2><div style="position:relative"><pre><code id="cb">prompt = """&lt;context&gt;
+You are reviewing code for a Python Flask web application.
+The app handles user authentication and payment processing.
+&lt;/context&gt;
+
+&lt;instructions&gt;
+Review the code for:
+1. Security vulnerabilities
+2. Performance issues
+3. Code style problems
+&lt;/instructions&gt;
+
+&lt;code&gt;
+def login(username, password):
+    query = f"SELECT * FROM users WHERE name='{username}'"
+    result = db.execute(query)
+    return result
+&lt;/code&gt;
+
+&lt;output_format&gt;
+For each issue found:
+- Severity: HIGH/MEDIUM/LOW
+- Description: What's wrong
+- Fix: How to fix it
+&lt;/output_format&gt;"""
+
+print(prompt)</code></pre><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('cb').innerText);this.innerText='Copied!';setTimeout(()=>this.innerText='Copy',2000)">Copy</button></div></div>
+<div class="section"><h2>⚠️ Common Mistakes</h2><div class="m"><h4>❌ Wrong approach</h4><pre><code># Everything mashed together
+"Review this code for bugs. The code is a Flask app. Here's the code: def login..."</code></pre></div><div class="m ok"><h4>✅ Right approach</h4><pre><code># Clear XML structure
+"<context>Flask app</context>\n<code>def login...</code>\n<instructions>Find bugs</instructions>"</code></pre></div></div>
+<div class="section"><h2>🧪 Mini Quiz</h2><div class="qc"><h4>Q1: What is this technique?</h4><button class="qb" onclick="revealAnswer('q1')">Reveal</button><div class="ans" id="q1">XML tags let you organize complex prompts into clear sections. Claude was trained on XML-heavy data,</div></div><div class="qc"><h4>Q2: When to use it?</h4><button class="qb" onclick="revealAnswer('q2')">Reveal</button><div class="ans" id="q2">When you need structured, consistent, accurate outputs from Claude</div></div></div>
+</div>
+<div class="nav"><a href="../04_Chain_Of_Thought/index.html">← Previous</a><a href="../06_Temperature_And_Parameters/index.html">Next →</a></div>
+<script>function revealAnswer(id){var e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block';}</script>
+</body></html>

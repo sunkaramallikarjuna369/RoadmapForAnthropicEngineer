@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 What Is Claude? — Anthropic AI Engineer Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0e1a;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0d1117 0%,#1a2744 50%,#0a0e1a 100%);padding:60px 20px;text-align:center;border-bottom:2px solid #FFD700}
+.hero h1{font-size:2.4rem;color:#FFD700;margin-bottom:16px}
+.hero p{color:#00f5ff;font-size:1.1rem}
+.badges{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.badge{background:#1a2744;border:1px solid #00f5ff;color:#00f5ff;padding:6px 14px;border-radius:20px;font-size:0.85rem}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+.section{background:#0d1117;border:1px solid #1e2d4a;border-radius:12px;padding:30px;margin-bottom:30px}
+.section h2{color:#FFD700;font-size:1.5rem;margin-bottom:20px;border-bottom:1px solid #1e2d4a;padding-bottom:10px}
+.concept-box{background:#111827;border-left:4px solid #00f5ff;padding:20px;border-radius:8px;margin:16px 0}
+pre{background:#0d1b2a;border:1px solid #1e2d4a;border-radius:8px;padding:20px;overflow-x:auto;position:relative}
+code{color:#00f5ff;font-family:'Courier New',monospace;font-size:0.9rem}
+.copy-btn{position:absolute;top:10px;right:10px;background:#FFD700;color:#0a0e1a;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:0.8rem}
+.copy-btn:hover{background:#ffc107}
+.mistake-card{background:#1a0d0d;border:1px solid #ff4444;border-radius:8px;padding:20px;margin:12px 0}
+.mistake-card.correct{background:#0d1a0d;border-color:#00ff88}
+.mistake-card h4{color:#ff6666;margin-bottom:10px}
+.mistake-card.correct h4{color:#00ff88}
+.quiz-card{background:#111827;border:1px solid #1e2d4a;border-radius:8px;padding:20px;margin:12px 0}
+.quiz-card h4{color:#FFD700;margin-bottom:14px}
+.quiz-btn{background:#1e2d4a;border:1px solid #00f5ff;color:#00f5ff;padding:10px 16px;border-radius:6px;cursor:pointer;margin:6px;font-size:0.9rem}
+.quiz-btn:hover{background:#00f5ff;color:#0a0e1a}
+.answer-reveal{display:none;background:#0d1b2a;border-left:4px solid #FFD700;padding:16px;margin-top:12px;border-radius:6px;color:#e2e8f0}
+.nav{display:flex;justify-content:space-between;padding:30px 20px;gap:16px;flex-wrap:wrap}
+.nav-btn{background:#1a2744;border:2px solid #FFD700;color:#FFD700;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
+.nav-btn:hover{background:#FFD700;color:#0a0e1a}
+.diagram{background:#0d1b2a;border-radius:12px;padding:30px;text-align:center;margin:16px 0}
+.flow-box{display:inline-block;background:#1a2744;border:1px solid #00f5ff;color:#00f5ff;padding:10px 18px;border-radius:8px;margin:6px;font-size:0.9rem}
+.flow-arrow{color:#FFD700;font-size:1.5rem;vertical-align:middle;margin:0 4px}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th{background:#1a2744;color:#FFD700;padding:12px;text-align:left;border:1px solid #1e2d4a}
+td{padding:10px 12px;border:1px solid #1e2d4a;color:#e2e8f0}
+tr:hover{background:#0d1b2a}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🤖 What Is Claude?</h1>
+  <p>Anthropic AI Engineer Roadmap</p>
+  <div class="badges">
+    <span class="badge">📁 01_Claude_API_Fundamentals</span>
+    <span class="badge">Topic 01/05</span>
+    <span class="badge">🤖 mallik</span>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="section">
+  <h2>🧠 The Concept</h2>
+  
+<div class="concept-box">
+  <p>Claude is an AI assistant from Anthropic. Think of it like choosing transportation: <strong style="color:#FFD700">Haiku</strong> = bicycle (fast, cheap), <strong style="color:#00f5ff">Sonnet</strong> = taxi (balanced), <strong style="color:#ff88aa">Opus</strong> = private jet (most capable).</p>
+</div>
+<table>
+  <tr><th>Model</th><th>Speed</th><th>Cost</th><th>Best For</th></tr>
+  <tr><td>Haiku</td><td>Fastest</td><td>$0.25/M</td><td>Classification, simple Q&A</td></tr>
+  <tr><td>Sonnet</td><td>Fast</td><td>$3/M</td><td>Writing, coding, general tasks</td></tr>
+  <tr><td>Opus</td><td>Slower</td><td>$15/M</td><td>Complex reasoning, legal, medical</td></tr>
+</table>
+</div>
+
+<div class="section">
+  <h2>💻 Code Example</h2>
+  <div style="position:relative">
+    <pre><code id="code-block">import anthropic
+
+client = anthropic.Anthropic(api_key="your-api-key")
+
+# Use Haiku for simple tasks
+response = client.messages.create(
+    model="claude-3-haiku-20240307",   # Fastest, cheapest
+    max_tokens=50,
+    messages=[{"role": "user", "content": "Is this spam: Buy cheap pills now!"}]
+)
+print("Haiku:", response.content[0].text)
+
+# Use Sonnet for general tasks
+response = client.messages.create(
+    model="claude-3-5-sonnet-20241022",  # Best balance
+    max_tokens=256,
+    messages=[{"role": "user", "content": "Write a product description for noise-cancelling headphones."}]
+)
+print("Sonnet:", response.content[0].text[:100], "...")</code></pre>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('code-block').innerText);this.innerText='Copied!';setTimeout(()=>this.innerText='Copy',2000)">Copy</button>
+  </div>
+</div>
+
+
+
+<div class="section">
+  <h2>⚠️ Common Mistakes</h2>
+  
+<div class="mistake-card">
+  <h4>❌ Using Opus for everything</h4>
+  <pre><code>model="claude-3-opus-20240229"  # For spam detection? 60x overspend!</code></pre>
+</div>
+<div class="mistake-card correct">
+  <h4>✅ Use the right model for the task</h4>
+  <pre><code>model="claude-3-haiku-20240307"  # Perfect for simple classification</code></pre>
+</div>
+<div class="mistake-card">
+  <h4>❌ Wrong model name strings</h4>
+  <pre><code>model="claude-sonnet"  # Will throw API error</code></pre>
+</div>
+<div class="mistake-card correct">
+  <h4>✅ Exact model ID required</h4>
+  <pre><code>model="claude-3-5-sonnet-20241022"  # Correct exact string</code></pre>
+</div>
+</div>
+
+<div class="section">
+  <h2>🧪 Mini Quiz</h2>
+  
+<div class="quiz-card">
+  <h4>Q1: Which model is fastest and cheapest?</h4>
+  <button class="quiz-btn" onclick="revealAnswer('q1')">Reveal Answer</button>
+  <div class="answer-reveal" id="q1">Claude 3 Haiku — best for high-volume simple tasks</div>
+</div>
+<div class="quiz-card">
+  <h4>Q2: What's the correct model ID for Claude Sonnet?</h4>
+  <button class="quiz-btn" onclick="revealAnswer('q2')">Reveal Answer</button>
+  <div class="answer-reveal" id="q2">claude-3-5-sonnet-20241022 (exact string, including date)</div>
+</div>
+<div class="quiz-card">
+  <h4>Q3: When should you use Opus instead of Sonnet?</h4>
+  <button class="quiz-btn" onclick="revealAnswer('q3')">Reveal Answer</button>
+  <div class="answer-reveal" id="q3">For complex reasoning tasks: legal analysis, medical records, deep research, strategy — where maximum intelligence matters more than cost</div>
+</div>
+</div>
+
+</div>
+
+<div class="nav">
+  <a class="nav-btn" href="../01_What_Is_Claude/index.html">← Previous</a>
+  <a class="nav-btn" href="../02_API_Keys_And_Setup/index.html">Next →</a>
+</div>
+
+<script>
+function revealAnswer(id){
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
